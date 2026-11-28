@@ -1,7 +1,7 @@
 #include "VoltageDivider.hpp"
 #include <stdexcept>
 
-VoltageDivider::VoltageDivider(double v, double res[], int num_res) : Network(3, num_res+1) {
+VoltageDivider::VoltageDivider(double v, double res[], int num_res) : Network(num_res+1, num_res+1) {
     if (num_res<1) {
         throw std::invalid_argument("Number of resistors must be greater than or equal to 1");
     }
