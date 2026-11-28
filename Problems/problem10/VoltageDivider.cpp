@@ -28,6 +28,7 @@ VoltageDivider::VoltageDivider(double v, double res[], int num_res) : Network(nu
             Network::connect_component_terminal_a(i+1, i+2);
         }
     }
+    update_node_voltages();
 }
 int VoltageDivider::get_num_resistors() const {
     return Network::get_num_components() - 1; //subtract 1 for the voltage source
@@ -54,6 +55,7 @@ double VoltageDivider::get_loop_current() const {
 
 void VoltageDivider::set_source_voltage(double v){
     Network::set_component_value(0, v); //set the voltage source to the new value
+    update_node_voltages();
 }
 void VoltageDivider::set_resistance(int idx, double r){
     if (idx<0 || idx >= get_num_resistors()) {
@@ -63,6 +65,7 @@ void VoltageDivider::set_resistance(int idx, double r){
         throw std::invalid_argument("Resistance cannot be negative");
     }
     Network::set_component_value(idx + 1, r); //set the resistor value at the specified index
+    update_node_voltages(); //update the node voltages after changing the resistance
 }
 
 void VoltageDivider::update_node_voltages() {
@@ -83,6 +86,6 @@ void VoltageDivider::update_node_voltages() {
     set_node_voltage(0, 0);
     set_node_voltage(1, voltage);
     for(int i=2; i<=n; i++) {
-        set_node_voltage(i, get_node_voltage(i-1)-current*get_component_value(i-1));
+        set_node_voltage(i, get_node_voltage(i-1)-(current*get_component_value(i-1)));
     }
 }
