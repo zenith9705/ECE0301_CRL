@@ -1,5 +1,6 @@
 #include "VoltageDivider.hpp"
 #include <stdexcept>
+#include <vector>
 
 VoltageDivider::VoltageDivider(double v, double res[], int num_res) : Network(num_res+1, num_res+1) {
     if (num_res<1) {
@@ -10,9 +11,13 @@ VoltageDivider::VoltageDivider(double v, double res[], int num_res) : Network(nu
     Network::set_component_value(0, v);
     Network::connect_component_terminal_a(0, 0);
     Network::connect_component_terminal_b(0, 1);
-    Resistor* res_array[num_res];
+    std::vector<Resistor*> res_array(num_res);
     for(int i = 0; i < num_res; i++) {
-        res_array[i] = new Resistor(res[i]);
+        Resistor* r = new Resistor();
+        r->set_value(res[i]);
+        res_array[i] = r;
+    }
+    for(int i = 0; i < num_res; i++) {
         Network::set_component(i + 1, res_array[i]); //set the component to reference a resistor pointer
         Network::set_component_value(i + 1, res[i]); //set component value to the resistor value
         Network::connect_component_terminal_b(i+1, i+1);
