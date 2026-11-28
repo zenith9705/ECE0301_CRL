@@ -15,12 +15,12 @@ VoltageDivider::VoltageDivider(double v, double res[], int num_res) : Network(nu
         res_array[i] = new Resistor(res[i]);
         Network::set_component(i + 1, res_array[i]); //set the component to reference a resistor pointer
         Network::set_component_value(i + 1, res[i]); //set component value to the resistor value
-        Network::connect_component_terminal_a(i+1, i+1);
+        Network::connect_component_terminal_b(i+1, i+1);
         if(i==num_res-1) {
-            Network::connect_component_terminal_b(i+1, 0); //connect the last resistor back to the source
+            Network::connect_component_terminal_a(i+1, 0); //connect the last resistor back to the source
         }
         else {
-            Network::connect_component_terminal_b(i+1, i+2);
+            Network::connect_component_terminal_a(i+1, i+2);
         }
     }
 }
