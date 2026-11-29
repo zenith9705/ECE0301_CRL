@@ -7,8 +7,8 @@ CurrentDivider::CurrentDivider(double c, double res[], int num_res) : Network(nu
         throw std::invalid_argument("Number of resistors cannot be less than 1");
     }
     CurrentSource* curr = new CurrentSource();
-    curr->set_value(c);
     Network::set_component(0, curr);
+    Network::set_component_value(0, c);
     Network::connect_component_terminal_a(0, 0);
     Network::connect_component_terminal_b(0, 1);
     std::vector<Resistor*> res_array(num_res);
