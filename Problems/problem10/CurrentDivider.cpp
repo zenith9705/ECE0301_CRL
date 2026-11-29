@@ -37,7 +37,7 @@ double CurrentDivider::get_resistance(int idx) const {
     return Network::get_component_value(idx + 1); 
 };
 double CurrentDivider::get_resistor_voltage() const {
-    return Network::get_component_voltage(1); //voltage is equivalent in parallel resistors
+    return Network::get_component_voltage(0); //voltage is equivalent in parallel resistors
 };
 double CurrentDivider::get_resistor_current(int idx) const {
      if (idx<0 || idx >= get_num_resistors()) {
