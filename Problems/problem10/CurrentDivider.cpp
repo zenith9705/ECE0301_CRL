@@ -1,6 +1,7 @@
 #include "CurrentDivider.hpp"
 #include <stdexcept>
 #include <vector>
+#include <cmath>
 
 CurrentDivider::CurrentDivider(double c, double res[], int num_res) : Network(2, num_res+1){
     if(num_res < 1) {
@@ -37,7 +38,7 @@ double CurrentDivider::get_resistance(int idx) const {
     return Network::get_component_value(idx + 1); 
 };
 double CurrentDivider::get_resistor_voltage() const {
-    return Network::get_component_voltage(0); //voltage is equivalent in parallel resistors
+    return Network::get_component_voltage(1); //voltage is equivalent in parallel resistors
 };
 double CurrentDivider::get_resistor_current(int idx) const {
      if (idx<0 || idx >= get_num_resistors()) {
@@ -65,16 +66,11 @@ void CurrentDivider::update_node_voltages() {
     int n = get_num_resistors();
     double total_resistance = 0;
     for(int i = 0; i<n; i++) {
-        total_resistance += get_component_value(i+1);
+        total_resistance += pow(get_component_value(i+1),-1);
     }
-    double voltage = get_source_current();
-    double current;
-    if(total_resistance > 0) {
-        current = voltage / total_resistance;
-    }
-    else {
-        current = 0;
-    }
+    double eq_res = 1 / total_resistance;
+    double current = get_source_current();
+    double voltage = current * eq_res;
 
     set_node_voltage(0, 0);
     set_node_voltage(1, voltage);
