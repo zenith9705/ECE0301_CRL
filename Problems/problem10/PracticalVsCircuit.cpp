@@ -30,5 +30,6 @@ bool PracticalVsCircuit::maximum_power_transfer(double rl) {
     if(rl<0) {
         throw std::invalid_argument("Load resistance cannot be negative");
     }
+    VoltageDivider::set_resistance(1, rl);
     return std::abs(rl - get_resistance(0)) <= 1e-9;
 };
