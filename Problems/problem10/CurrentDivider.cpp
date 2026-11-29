@@ -2,7 +2,7 @@
 #include <stdexcept>
 #include <vector>
 
-CurrentDivider::CurrentDivider(double c, double res[], int num_res) : Network(num_res+1, num_res+1){
+CurrentDivider::CurrentDivider(double c, double res[], int num_res) : Network(2, num_res+1){
     if(num_res < 1) {
         throw std::invalid_argument("Number of resistors cannot be less than 1");
     }
@@ -17,11 +17,12 @@ CurrentDivider::CurrentDivider(double c, double res[], int num_res) : Network(nu
         r->set_value(res[i]);
         res_array[i] = r;
     }
-    for(int i = 1; i < num_res; i++) {
+    for(int i = 1; i <= num_res; i++) {
         Network::set_component(i, res_array[i-1]);
         Network::connect_component_terminal_a(i,0);
         Network::connect_component_terminal_b(i,1);
     }
+    update_node_voltages();
 };
 int CurrentDivider::get_num_resistors() const {
     return Network::get_num_components() - 1;
@@ -77,7 +78,4 @@ void CurrentDivider::update_node_voltages() {
 
     set_node_voltage(0, 0);
     set_node_voltage(1, voltage);
-    for(int i=2; i<=n; i++) {
-        set_node_voltage(i, get_node_voltage(i-1)-(current*get_component_value(i-1)));
-    }
 }
