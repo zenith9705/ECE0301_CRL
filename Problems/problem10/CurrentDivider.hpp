@@ -23,4 +23,18 @@ public:
   void update_node_voltages();
 };
 
+
+
+
+class PracticalIsCircuit : public CurrentDivider
+{
+private:
+  // TODO: little to no here, only add private ones when necessary
+
+public:
+  PracticalIsCircuit(double c, double rs, double rl);
+  double get_load_current() ;
+  double set_load(double rl);
+};
+
 #endif

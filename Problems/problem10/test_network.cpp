@@ -199,22 +199,50 @@ TEST_CASE("Network: Test overriding and dynamic binding", "[network]")
 
 // Uncomment these partial test cases when you are ready to test the dividers.
 
-TEST_CASE("Network: Test VoltageDivider", "[network]")
-{
-  double voltage = 5.0;
-  const int num = 2;
-  double res[num] = {200, 400};
-  VoltageDivider div(voltage, res, num);
-
-  // TODO
-}
-
-// TEST_CASE("Network: Test CurrentDivider", "[network]")
+// TEST_CASE("Network: Test VoltageDivider", "[network]")
 // {
-//   double current = 0.006;
+//   double voltage = 5.0;
 //   const int num = 2;
-//   double res[num] = {15000, 75000};
-//   CurrentDivider div(current, res, num);
+//   double res[num] = {200, 400};
+//   VoltageDivider div(voltage, res, num);
 
 //   // TODO
 // }
+
+TEST_CASE("Network: Test VoltageDivider", "[network]")
+{
+  double res[4] = {100, 200, 300, 400};
+  VoltageDivider div(20.0, res, 4);
+  double v1 = div.get_node_voltage(1);
+  double v2 = div.get_node_voltage(2);
+  double v3 = div.get_node_voltage(3);
+  double v4 = div.get_node_voltage(4);
+  double v0 = div.get_node_voltage(0);
+  double curr = div.get_loop_current();
+
+  double net[4] = {200, 100, 300, 400};
+  VoltageDivider divi(20.0, net, 4);
+  double v11 = divi.get_node_voltage(1);
+  double v12 = divi.get_node_voltage(2);
+  double v13 = divi.get_node_voltage(3);
+  double v14 = divi.get_node_voltage(4);
+  double v10 = divi.get_node_voltage(0);
+  double curr1 = divi.get_loop_current();
+
+  // TODO
+  REQUIRE(v10==v0);
+  REQUIRE(curr==curr1);
+  REQUIRE(v11==v1);
+  REQUIRE_FALSE(v12==v2);
+  REQUIRE(v13==v3);
+  REQUIRE(v14==v4);
+}
+
+TEST_CASE("Checkoff 10 Task A: PracticalIsCircuit", "[network]") {
+  PracticalIsCircuit pis(0.1, 1000, 3000);
+  REQUIRE(std::abs(pis.get_load_current() - 0.025) < 1e-9);   // 0.1 * 1k / (1k + 3k)
+  pis.set_load(1000);
+  REQUIRE(std::abs(pis.get_load_current() - 0.05) < 1e-9);    // matched load: half the source current
+  REQUIRE(std::abs(pis.get_resistance(1) - 1000) < 1e-9);
+  REQUIRE_THROWS_AS(pis.set_load(-1), std::invalid_argument);
+}

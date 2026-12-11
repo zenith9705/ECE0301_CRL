@@ -2,6 +2,7 @@
 #include <stdexcept>
 #include <vector>
 #include <cmath>
+#include <array>
 
 CurrentDivider::CurrentDivider(double c, double res[], int num_res) : Network(2, num_res+1){
     if(num_res < 1) {
@@ -74,4 +75,20 @@ void CurrentDivider::update_node_voltages() {
 
     set_node_voltage(0, 0);
     set_node_voltage(1, voltage);
+}
+
+PracticalIsCircuit::PracticalIsCircuit(double c, double rs, double rl)
+  : CurrentDivider(c, std::array<double, 2>{rs, rl}.data(), 2)
+{
+}
+
+double PracticalIsCircuit::get_load_current()
+{
+  return get_resistor_current(1);   // resistor 0 = Rs, resistor 1 = RL
+}
+
+double PracticalIsCircuit::set_load(double rl)
+{
+  set_resistance(1, rl);
+  return get_load_current();
 }
