@@ -1,55 +1,35 @@
-#include "Fox.hpp"
+#ifndef FOX_HPP
+#define FOX_HPP
 
-const int Fox::MOVES = 4;
-const int Fox::MOVE_ENERGY = 7;
+#include "Agent.hpp"
 
-Fox::Fox()
+/*
+TODO (Milestone 4 of the problem statement)
+  1. Fox.hpp: add the private members you need under "private:".
+  2. Fox.cpp: write every method body marked TODO:
+       constructors:  Fox(), Fox(int e)
+       getters:       get_type, get_energy
+       energy:        energize
+       direction:     action, next_action
+       acting:        can_act, act
+*/
+class Fox : public Agent
 {
-  // TODO
-}
+private:
+  // TODO: your private members
 
-Fox::Fox(int e)
-{
-  // TODO
-}
+public:
+  static const int MOVES;
+  static const int MOVE_ENERGY;
+  Fox();
+  Fox(int e);
+  AgentType get_type() const;
+  int get_energy() const;
+  void energize(int e);
+  Direction action() const;
+  Direction next_action();
+  bool can_act() const;
+  bool act();
+};
 
-AgentType Fox::get_type() const
-{
-  // TODO
-  return NONE;
-}
-
-int Fox::get_energy() const
-{
-  // TODO
-  return 0;
-}
-
-void Fox::energize(int e)
-{
-  // TODO
-}
-
-Direction Fox::action() const
-{
-  // TODO
-  return RIGHT;
-}
-
-Direction Fox::next_action()
-{
-  // TODO
-  return RIGHT;
-}
-
-bool Fox::can_act() const
-{
-  // TODO
-  return false;
-}
-
-bool Fox::act()
-{
-  // TODO
-  return false;
-}
+#endif

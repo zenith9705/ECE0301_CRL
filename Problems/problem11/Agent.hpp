@@ -1,37 +1,35 @@
-#ifndef ACORN_HPP
-#define ACORN_HPP
+#ifndef AGENT_HPP
+#define AGENT_HPP
 
-#include "Agent.hpp"
+enum AgentType
+{
+    NONE,
+    ACORN,
+    SQUL,
+    FOX
+};
+enum Direction
+{
+    LEFT,
+    RIGHT,
+    UP,
+    DOWN
+};
 
 /*
-TODO (Milestone 2, Step 2a of the problem statement)
-  1. Acorn.hpp: add the private members you need under "private:".
-  2. Acorn.cpp: write every method body marked TODO:
-       constructors:  Acorn(), Acorn(int e)
-       getters:       get_type, get_energy
-       energy:        energize
-       direction:     action, next_action
-       acting:        can_act, act
+Agent is the interface that Acorn, Squirrel, and Fox implement. Provided, do not modify.
 */
-class Acorn : public Agent
+class Agent
 {
-private:
-  // TODO: your private members
-
 public:
-  static const int PHOTO_ENERGY;
-  static const int GROW_ENERGY;
-  static const int MOVES;
-
-  Acorn();
-  Acorn(int e);
-  AgentType get_type() const;
-  int get_energy() const;
-  void energize(int e);
-  Direction action() const;
-  Direction next_action();
-  bool can_act() const;
-  bool act();
+    virtual ~Agent() {};
+    virtual AgentType get_type() const = 0;
+    virtual int get_energy() const = 0;
+    virtual void energize(int e) = 0;
+    virtual Direction action() const = 0;
+    virtual Direction next_action() = 0;
+    virtual bool can_act() const = 0;
+    virtual bool act() = 0;
 };
 
 #endif

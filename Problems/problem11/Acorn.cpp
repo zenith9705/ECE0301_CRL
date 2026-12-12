@@ -1,20 +1,56 @@
-Problem 11 simulator checker (provided, optional, not graded)
+#include "Acorn.hpp"
 
-1. In VS Code, set the build target to "visualize" and run "CMake: Build".
-2. This writes simulation_log.txt in your Problem 11 folder (next to CMakeLists.txt).
-3. Load that file in the "Check my Simulator" screen of the Schenley Park game
-   on Canvas. It shows "Your code" next to "Expected", tick by tick, for a few
-   small scenes.
+const int Acorn::PHOTO_ENERGY = 5;
+const int Acorn::GROW_ENERGY = 20;
+const int Acorn::MOVES = 4;
 
-The scenes are ordered by milestone: acorns first, then squirrels, then foxes,
-then the whole park. A scene whose classes are not written yet is reported as
-"not implemented yet". If your code does not compile, the file says so and
-holds the compiler messages. A scene that crashes or never ends is stopped and
-reported; the other scenes still run.
+Acorn::Acorn()
+{
+    // TODO
+}
 
-You need Milestone 1 (the Grid template) before anything compiles.
+Acorn::Acorn(int e)
+{
+    // TODO
+}
 
-bitmap.hpp, gif.h and GifFile.hpp in this folder are the drawing code behind
-Simulator::export_image and Simulator::export_animation.
+AgentType Acorn::get_type() const
+{
+    // TODO
+    return NONE;
+}
 
-Do not edit the files in this folder. The autograder uses its own copies.
+int Acorn::get_energy() const
+{
+    // TODO
+    return 0;
+}
+
+void Acorn::energize(int e)
+{
+    // TODO
+}
+
+Direction Acorn::action() const
+{
+    // TODO
+    return RIGHT;
+}
+
+Direction Acorn::next_action()
+{
+    // TODO
+    return RIGHT;
+}
+
+bool Acorn::can_act() const
+{
+    // TODO
+    return false;
+}
+
+bool Acorn::act()
+{
+    // TODO
+    return false;
+}

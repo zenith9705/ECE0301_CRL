@@ -1,56 +1,37 @@
-#include "Acorn.hpp"
+#ifndef ACORN_HPP
+#define ACORN_HPP
 
-const int Acorn::PHOTO_ENERGY = 5;
-const int Acorn::GROW_ENERGY = 20;
-const int Acorn::MOVES = 4;
+#include "Agent.hpp"
 
-Acorn::Acorn()
+/*
+TODO (Milestone 2, Step 2a of the problem statement)
+  1. Acorn.hpp: add the private members you need under "private:".
+  2. Acorn.cpp: write every method body marked TODO:
+       constructors:  Acorn(), Acorn(int e)
+       getters:       get_type, get_energy
+       energy:        energize
+       direction:     action, next_action
+       acting:        can_act, act
+*/
+class Acorn : public Agent
 {
-    // TODO
-}
+private:
+  // TODO: your private members
 
-Acorn::Acorn(int e)
-{
-    // TODO
-}
+public:
+  static const int PHOTO_ENERGY;
+  static const int GROW_ENERGY;
+  static const int MOVES;
 
-AgentType Acorn::get_type() const
-{
-    // TODO
-    return NONE;
-}
+  Acorn();
+  Acorn(int e);
+  AgentType get_type() const;
+  int get_energy() const;
+  void energize(int e);
+  Direction action() const;
+  Direction next_action();
+  bool can_act() const;
+  bool act();
+};
 
-int Acorn::get_energy() const
-{
-    // TODO
-    return 0;
-}
-
-void Acorn::energize(int e)
-{
-    // TODO
-}
-
-Direction Acorn::action() const
-{
-    // TODO
-    return RIGHT;
-}
-
-Direction Acorn::next_action()
-{
-    // TODO
-    return RIGHT;
-}
-
-bool Acorn::can_act() const
-{
-    // TODO
-    return false;
-}
-
-bool Acorn::act()
-{
-    // TODO
-    return false;
-}
+#endif

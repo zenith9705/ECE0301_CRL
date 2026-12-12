@@ -1,35 +1,39 @@
-#ifndef FOX_HPP
-#define FOX_HPP
+#ifndef GRID_HPP
+#define GRID_HPP
 
-#include "Agent.hpp"
+struct Location
+{
+  int row;
+  int col;
+};
 
 /*
-TODO (Milestone 4 of the problem statement)
-  1. Fox.hpp: add the private members you need under "private:".
-  2. Fox.cpp: write every method body marked TODO:
-       constructors:  Fox(), Fox(int e)
-       getters:       get_type, get_energy
-       energy:        energize
-       direction:     action, next_action
-       acting:        can_act, act
+TODO (Milestone 1 of the problem statement)
+  1. Grid.hpp: make Grid a template class (the cells hold T* instead of int*).
+  2. Grid.hpp: add #include "Grid.tpp" just above #endif.
+  3. Grid.tpp: turn every method definition into a template definition.
+  4. Simulator.hpp: change "Grid simgrid;" to "Grid<Agent> simgrid;".
 */
-class Fox : public Agent
+class Grid // TODO: make this a template class
 {
 private:
-  // TODO: your private members
+  int size;
+  int **data;
 
 public:
-  static const int MOVES;
-  static const int MOVE_ENERGY;
-  Fox();
-  Fox(int e);
-  AgentType get_type() const;
-  int get_energy() const;
-  void energize(int e);
-  Direction action() const;
-  Direction next_action();
-  bool can_act() const;
-  bool act();
+  static const int DEFAULT_SIZE;
+  Grid();
+  Grid(int start_size);
+  // Copying a grid of owning pointers is not supported.
+  Grid(const Grid &gcopy) = delete;
+  Grid operator=(const Grid &g) = delete;
+  ~Grid();
+  int get_size() const;
+  int *get_cell(Location loc) const;
+  void set_cell(Location loc, int *val);
+  bool move(Location from, Location to);
+  void clear();
+  void resize(int new_size);
 };
 
 #endif

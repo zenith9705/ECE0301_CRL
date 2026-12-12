@@ -1,55 +1,36 @@
-#include "Squirrel.hpp"
+#ifndef SQUIRREL_HPP
+#define SQUIRREL_HPP
 
-const int Squirrel::MOVES = 2;
-const int Squirrel::MOVE_ENERGY = 5;
+#include "Agent.hpp"
 
-Squirrel::Squirrel()
+/*
+TODO (Milestone 3, Step 3a of the problem statement)
+  1. Squirrel.hpp: add the private members you need under "private:".
+  2. Squirrel.cpp: write every method body marked TODO:
+       constructors:  Squirrel(), Squirrel(int e)
+       getters:       get_type, get_energy
+       energy:        energize
+       direction:     action, next_action
+       acting:        can_act, act
+*/
+class Squirrel : public Agent
 {
-  // TODO
-}
+private:
+  // TODO: your private members
 
-Squirrel::Squirrel(int e)
-{
-  // TODO
-}
+public:
+  static const int MOVES;
+  static const int MOVE_ENERGY;
 
-AgentType Squirrel::get_type() const
-{
-  // TODO
-  return NONE;
-}
+  Squirrel();
+  Squirrel(int e);
+  AgentType get_type() const;
+  int get_energy() const;
+  void energize(int e);
+  Direction action() const;
+  Direction next_action();
+  bool can_act() const;
+  bool act();
+};
 
-int Squirrel::get_energy() const
-{
-  // TODO
-  return 0;
-}
-
-void Squirrel::energize(int e)
-{
-  // TODO
-}
-
-Direction Squirrel::action() const
-{
-  // TODO
-  return RIGHT;
-}
-
-Direction Squirrel::next_action()
-{
-  // TODO
-  return RIGHT;
-}
-
-bool Squirrel::can_act() const
-{
-  // TODO
-  return false;
-}
-
-bool Squirrel::act()
-{
-  // TODO
-  return false;
-}
+#endif
