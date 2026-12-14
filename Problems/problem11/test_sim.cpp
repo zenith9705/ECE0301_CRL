@@ -440,3 +440,17 @@ TEST_CASE("Simulator: the whole park", "[simulator]")
 }
 
 // TODO: Your test cases here (Section 5 of the problem statement)
+TEST_CASE("Simulator: Test Acorn", "[simulator]") { //Attempt to write a test case, confused by energy check
+  Simulator si(3);
+  Location start = Location{2,2};
+  Location two = Location{2,1};
+  si.set(start, ACORN);
+  si.set(two, ACORN);
+  si.energize(start, 20);
+  si.energize(two, 5);
+  si.export_animation("acorn_animation", 6); // 6 steps, exported as a gif
+  si.update();
+  Location after = Location{1,2};
+  REQUIRE(si.get_type(after) == ACORN);
+  //REQUIRE(Acorn::get_energy(after) == 10);
+}
