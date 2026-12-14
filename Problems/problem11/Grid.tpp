@@ -6,7 +6,7 @@
 template<typename T>
 const int Grid<T>::DEFAULT_SIZE = 15;
 
-template<typename T>
+template<typename T>//Added template headers above all the methods. 
 Grid<T>::Grid() : size(DEFAULT_SIZE)
 {
   data = new T *[size * size];
