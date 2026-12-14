@@ -40,10 +40,10 @@ void Simulator::update_acorn(Location loc)
 {
   // TODO
   Agent *acorn = simgrid.get_cell(loc);
-  acorn->energize(0); // photosynthesize
 
   if (!acorn->can_act())
   {
+    acorn->energize(0); // photosynthesize
     return;
   }
   for (int i = 0; i < Acorn::MOVES; i++)

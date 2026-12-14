@@ -46,14 +46,8 @@ Direction Fox::action() const
 Direction Fox::next_action()
 {
   // TODO
-  if(dirnum != 3) {
-    current_direction = UP;
-    dirnum += 1;
-  }
-  if(dirnum == 3) {
-    current_direction = LEFT;
-    dirnum = 0;
-  }
+  dirnum = (dirnum + 1) % MOVES;
+  current_direction = (dirnum == MOVES - 1) ? LEFT : UP;
   return current_direction;
 }
 
