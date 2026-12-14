@@ -31,6 +31,7 @@ public:
       void clear();
       bool energize(Location loc, int energy);
       void update();
+      bool in_bounds(Location loc) const;
 
       /*
       Writes a bitmap of the current grid to outfile (for example "output.bmp"), in the same style as
