@@ -17,11 +17,15 @@ class Acorn : public Agent
 {
 private:
   // TODO: your private members
+  int starting_energy;
+  int current_energy;
+  Direction current_direction;
 
 public:
   static const int PHOTO_ENERGY;
   static const int GROW_ENERGY;
   static const int MOVES;
+
 
   Acorn();
   Acorn(int e);
